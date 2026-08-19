@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: General support / account questions
+    url: mailto:support@radeal.eu
+    about: For billing, account or non-bug questions, email us instead of opening an issue.
+  - name: JustClock website
+    url: https://justclock.dev
+    about: Product info, pricing and the free trial.
