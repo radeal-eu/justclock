@@ -8,6 +8,37 @@
 
 ---
 
+## Screenshots
+
+| Dashboard | Project timeline | Reports |
+|---|---|---|
+| ![JustClock analytics dashboard with weekly and monthly coding hours](screenshots/screen_1.webp) | ![Project timeline and daily activity heatmap](screenshots/screen_2.webp) | ![Reports view with time broken down by IDE](screenshots/screen_3.webp) |
+
+More in the [product tour on justclock.dev](https://justclock.dev/#screens).
+
+---
+
+## How it works
+
+JustClock's plugin code is closed-source (see [About this repository](#about-this-repository) below), but the mechanism is simple and worth documenting here, since "what does it actually send" is the first question most people have before installing anything into their IDE.
+
+```mermaid
+flowchart LR
+    A[IDE plugin] -->|project is focused and you're active| B[Local active-time counter]
+    B -->|idle or window loses focus| C[Counter pauses]
+    B -->|every ~2 minutes| D[Sync over HTTPS]
+    D --> E[justclock.dev account]
+    E --> F[Per-project / per-IDE reports]
+    F --> G[XLS export]
+```
+
+- **Detection is local and per-project.** The plugin identifies the open project/workspace and only counts time while that window is focused and you're not idle.
+- **Sync is periodic, not continuous.** Roughly every 2 minutes, the accumulated active-time delta is sent to your account — not a live stream of activity.
+- **The payload is intentionally narrow.** A project identifier, the active-time delta, and your account ID. No file contents, no keystrokes, no telemetry beyond that. See [Data we collect / What we never touch](https://justclock.dev/#security) and the [Privacy Policy](https://justclock.dev/privacy) for the full picture.
+- **One account, multiple IDEs.** Install the plugin in any combination of supported IDEs under the same account, and the dashboard merges the hours into one timeline instead of keeping separate logs per editor.
+
+---
+
 ## Supported IDEs
 
 JustClock ships as three plugins/extensions, each covering a whole IDE family from a single install.
@@ -98,6 +129,12 @@ Yes, time is tracked automatically per project/workspace as you switch between t
 
 **I found a bug or have a feature idea — where do I report it?**
 Use [GitHub Issues](../../issues) on this repository — see below.
+
+**Where can I see what changed between versions?**
+See [CHANGELOG.md](CHANGELOG.md) — or the version history tab on each plugin's own marketplace listing, which is the authoritative source per-IDE.
+
+**Is anything planned that isn't built yet?**
+Yes — see [ROADMAP.md](ROADMAP.md) for what's currently being considered. Nothing there is a commitment or a release date, just direction.
 
 ---
 
